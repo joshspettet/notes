@@ -1,7 +1,7 @@
 const CACHE = 'notes-6f560f2e5c';
 const FILES = ['./', './icon-mc.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('notes-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 // Fresh copy when the network answers quickly, saved copy otherwise, so a weak signal never stalls the launch.
 self.addEventListener('fetch', e => {
     if (e.request.method !== 'GET') return;
