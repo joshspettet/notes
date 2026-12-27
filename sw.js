@@ -1,4 +1,4 @@
-const CACHE = 'notes-f0a86d9f9e';
+const CACHE = 'notes-d659587d6b';
 const FILES = ['./', './apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));

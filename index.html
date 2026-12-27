@@ -115,6 +115,91 @@ html, body { margin: 0; background: var(--bg); overscroll-behavior-y: none; }
 .nt-toolbar { position: sticky; bottom: 0; z-index: 3; margin-left: -16px; margin-right: -16px; padding: 8px 16px calc(6px + env(safe-area-inset-bottom)); background: var(--nt-bg); }
 .nt-toast { position: fixed; bottom: calc(76px + env(safe-area-inset-bottom)); max-width: 528px; margin: 0 auto; z-index: 4; }
 .nt-app button { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+/* Liquid Glass layer: same structure, translucent material over a soft color field. */
+:root { --bg: #eef0f6; }
+.nt-app {
+    --nt-bg: transparent; --nt-accent: #b97d00; --nt-muted: #5f5f69; --nt-faint: #a2a2ad; --nt-line: rgba(60,60,80,.13);
+    --g-fill: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.42) 55%, rgba(255,255,255,.56));
+    --g-rim: rgba(255,255,255,.75);
+    --g-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 1px rgba(255,255,255,.55), inset 1px 0 0 rgba(255,255,255,.45), 0 10px 30px -14px rgba(40,44,80,.30), 0 2px 6px -3px rgba(40,44,80,.16);
+    --g-blur: blur(22px) saturate(190%);
+    --nt-press: rgba(255,255,255,.55); --nt-field: rgba(255,255,255,.5);
+    background: transparent;
+}
+html { background: var(--bg); } body { background: transparent !important; }
+body::before {
+    content: ""; position: fixed; inset: -12vmax; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(38vmax 32vmax at 16% 18%, rgba(255,199,64,.62), transparent 70%),
+        radial-gradient(36vmax 34vmax at 88% 30%, rgba(118,176,255,.50), transparent 70%),
+        radial-gradient(40vmax 36vmax at 22% 72%, rgba(196,150,255,.38), transparent 70%),
+        radial-gradient(34vmax 30vmax at 82% 86%, rgba(255,146,120,.40), transparent 70%),
+        var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+    :root { --bg: #07070b; }
+    .nt-app {
+        --nt-accent: #ffcb45; --nt-muted: #adadb9; --nt-faint: #6f6f7c; --nt-line: rgba(255,255,255,.11);
+        --g-fill: linear-gradient(135deg, rgba(84,84,100,.48), rgba(38,38,48,.42) 55%, rgba(60,60,74,.46));
+        --g-rim: rgba(255,255,255,.13);
+        --g-shadow: inset 0 1px 0 rgba(255,255,255,.20), inset 0 -1px 1px rgba(255,255,255,.07), 0 14px 34px -16px rgba(0,0,0,.8);
+        --nt-press: rgba(255,255,255,.1); --nt-field: rgba(120,120,140,.22);
+    }
+    body::before {
+        background:
+            radial-gradient(38vmax 32vmax at 16% 16%, rgba(214,146,0,.34), transparent 70%),
+            radial-gradient(36vmax 34vmax at 90% 34%, rgba(44,92,200,.34), transparent 70%),
+            radial-gradient(40vmax 36vmax at 18% 76%, rgba(120,66,190,.28), transparent 70%),
+            radial-gradient(34vmax 30vmax at 84% 90%, rgba(190,70,60,.22), transparent 70%),
+            var(--bg);
+    }
+}
+/* the material */
+.nt-card, .nt-search, .nt-editor, .nt-app .nt-toolbar .nt-icon, .nt-app .nt-toolbar .nt-text, .nt-count, .nt-app .nt-bar .nt-text, .nt-actions, .nt-app .nt-move, .nt-app .nt-toast, .nt-warn, .nt-empty {
+    background: var(--g-fill); border: .5px solid var(--g-rim); box-shadow: var(--g-shadow);
+    -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+}
+.nt-card { border-radius: 26px; }
+.nt-app .nt-row + .nt-row::before { left: 18px; right: 18px; }
+.nt-app .nt-folder + .nt-folder::before { left: 54px; }
+.nt-folder { min-height: 56px; }
+.nt-app .nt-note { padding: 13px 18px 14px; }
+.nt-search { height: 46px; border-radius: 999px; padding: 0 16px; }
+
+/* floating bars: content scrolls under them */
+.nt-app .nt-bar { background: none; min-height: 56px; padding: 6px 0; }
+.nt-app .nt-bar .nt-text { height: 44px; min-height: 44px; padding: 0 18px; border-radius: 999px; }
+.nt-app .nt-bar .nt-back { margin-left: 0; padding: 0 18px 0 10px; }
+.nt-actions { border-radius: 999px; padding: 0 4px; gap: 0; height: 44px; }
+.nt-app .nt-actions .nt-text { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0 12px 0 6px; }
+.nt-app .nt-toolbar { background: none; min-height: 72px; padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.nt-app .nt-toolbar .nt-icon { width: 52px; height: 52px; border-radius: 50%; }
+.nt-app .nt-toolbar .nt-text { padding: 0 18px; border-radius: 999px; }
+.nt-count { padding: 4px 14px; border-radius: 999px; color: var(--nt-muted); }
+
+/* editor sits on its own sheet */
+.nt-editor { border-radius: 30px; padding: 20px 18px 56px; }
+.nt-date { margin-top: 4px; }
+.nt-app .nt-move { border-radius: 999px; margin-top: -6px; }
+.nt-app .nt-toast { border-radius: 999px; color: var(--nt-ink); padding: 4px 22px; }
+.nt-app .nt-toast button { color: var(--nt-accent); }
+.nt-warn { border-radius: 18px; }
+.nt-empty { flex: 0 0 auto; margin: 24px 0; border-radius: 30px; }
+.nt-app .nt-check[aria-checked="true"] { background: linear-gradient(160deg, #ffd45c, #eea400); border-color: rgba(255,255,255,.7); box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 3px 8px -2px rgba(230,160,0,.6); }
+
+/* press: the glass swells and catches light */
+.nt-app .nt-toolbar .nt-icon, .nt-app .nt-bar .nt-text { transition: transform .35s cubic-bezier(.3,1.7,.5,1), filter .2s; }
+.nt-app .nt-toolbar .nt-icon:active, .nt-app .nt-bar .nt-text:active { transform: scale(1.08); filter: brightness(1.12); opacity: 1; }
+
+/* opacity fades would switch the blur off mid-transition, so screens only slide */
+@keyframes nt-right { from { transform: translateX(28px); } to { transform: none; } }
+@keyframes nt-left { from { transform: translateX(-28px); } to { transform: none; } }
+@media (prefers-reduced-transparency: reduce) { .nt-app { --g-fill: var(--bg); --g-blur: none; } }
+/* soft scroll edge: blur only, fading out, so there is no color seam over the background */
+.nt-bar::before, .nt-toolbar::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: -16px; right: -16px; top: 0; bottom: -12px;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.nt-toolbar::before { left: 0; right: 0; top: -12px; bottom: 0; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
 </style>
 </head>
 <body>
