@@ -1,4 +1,4 @@
-const CACHE = 'notes-5a36e8e9af';
+const CACHE = 'notes-bc6714f635';
 const FILES = ['./', './icon-mc.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('notes-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
