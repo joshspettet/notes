@@ -266,6 +266,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     .nt-stats .nt-wide { display: none; }
 }
 </style>
+<style>
+/* iOS Home Screen app: with a translucent status bar the viewport starts one status bar short, leaving a band under the page. A page at least screen-tall gets the full viewport. */
+@media (display-mode: standalone), (display-mode: fullscreen) { html { min-height: min(100lvh, calc(100% + env(safe-area-inset-top))); } }
+</style>
 </head>
 <body>
 <div id="root"></div>
